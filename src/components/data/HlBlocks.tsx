@@ -57,7 +57,7 @@ export const Tier = ({ t }: { t: string }) => <span className={tierCls[t] ?? "ti
 
 const INDEX_METHOD = (
   <>
-    Method: the {INDEX_NAME} averages each occupation’s percentile on three independent measures across {OCCUPATION_COUNT} U.S. occupations: theoretical exposure (<Src s={SOURCES.eloundou} />), Microsoft Copilot applicability (<Src s={SOURCES.microsoft} />) and observed Claude usage (<Src s={SOURCES.anthropic} />). 0 = least exposed, 100 = most; rank 1 = most exposed. Tiers: Very high 75+, High 50–74, Moderate 25–49, Low under 25. Built {DATA_DATE_LABEL}.
+    Method: the {INDEX_NAME} averages each occupation’s percentile on three separate measures across {OCCUPATION_COUNT} U.S. occupations: theoretical exposure (<Src s={SOURCES.eloundou} />), Microsoft Copilot applicability (<Src s={SOURCES.microsoft} />) and observed Claude usage (<Src s={SOURCES.anthropic} />). 0 = least exposed, 100 = most; rank 1 = most exposed. Tiers: Very high 75+, High 50–74, Moderate 25–49, Low under 25. Built {DATA_DATE_LABEL}.
   </>
 );
 const BLS_METHOD = (

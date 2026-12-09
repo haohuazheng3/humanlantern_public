@@ -42,7 +42,7 @@ export const PILLARS: Record<string, Pillar> = {
   "ai-and-jobs": {
     question: "Will AI replace jobs?",
     title: "AI and Jobs 2026: Will AI Replace Jobs? The Data | Human Lantern",
-    description: "Will AI replace jobs? 2026 data on AI and jobs: the Human Lantern AI Exposure Index for 756 occupations, hiring trends and how to check your own job.",
+    description: "Will AI replace jobs? 2026 data on AI and jobs: the Human Lantern AI Exposure Index 2026 for 756 occupations, hiring trends and how to check your own job.",
     answer:
       "AI is replacing tasks faster than whole jobs. Yale's Budget Lab found no clear evidence of broad AI-driven job loss through September 2026, but hiring of young workers in the most exposed office jobs has slowed. In the Human Lantern AI Exposure Index 2026, the 157 most exposed occupations hold 43.4 million US jobs and are still projected to grow 1.2% to 2035.",
     takeaways: [

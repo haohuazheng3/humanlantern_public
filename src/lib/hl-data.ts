@@ -6,7 +6,7 @@ import path from "node:path";
  * Human Lantern's own datasets (built by scripts/data/build-datasets.mjs from public sources).
  * Read at build time only: every page that uses them is statically generated.
  *
- *  - Human Lantern AI Exposure Index 2026: 756 U.S. occupations, mean percentile of three independent
+ *  - Human Lantern AI Exposure Index 2026: 756 U.S. occupations, mean percentile of three separate
  *    AI-exposure measures (Eloundou et al. 2023 theory, Microsoft Copilot applicability 2025, Anthropic
  *    observed Claude usage 2026), 0-100, rank 1 = most exposed.
  *  - Human Lantern AI Task Map: each occupation's O*NET tasks joined to Anthropic's task penetration.
