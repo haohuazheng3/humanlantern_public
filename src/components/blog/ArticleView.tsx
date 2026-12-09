@@ -564,7 +564,8 @@ async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }
         variables: ["AI Exposure Index (0-100)", "Exposure tier", "Rank of 756", "Tasks seen in real AI use", "BLS projected change 2025-35", "Median wage 2025"],
       }),
     );
-  if (post.data?.kind === "majors")
+  // The flagship table page and the single-major decision pages are both built on the Major Outlook.
+  if (post.data?.kind === "majors" || post.data?.kind === "major")
     ld.push(
       datasetLd({
         name: MAJOR_OUTLOOK_NAME,

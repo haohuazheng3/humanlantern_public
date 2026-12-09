@@ -152,10 +152,10 @@ soc,occupation,hl_index,tier,rank_of_756,theory_percentile,copilot_percentile,cl
 17-2011,Aerospace Engineers,75,Very high,151,86,68,72,15,18,1,68700,8.3,3800,134960,Bachelor's degree,Very high
 17-3022,Civil Engineering Technologists and Technicians,75,Very high,152,84,69,73,13,15,1,70900,3.2,6100,64950,Associate's degree,Very high
 13-1031,"Claims Adjusters, Examiners, and Investigators",75,Very high,153,81,71,73,8,29,2,376100,-5.5,20900,78000,High school diploma or equivalent,Very high
-41-1012,First-Line Supervisors of Non-Retail Sales Workers,75,High,154,78,60,86,5,18,4,311900,0.5,21700,87520,High school diploma or equivalent,Very high
-21-2021,"Directors, Religious Activities and Education",75,High,155,70,73,81,-7,19,2,141900,3.3,13000,52100,Bachelor's degree,Very high
-25-1061,"Anthropology and Archeology Teachers, Postsecondary",75,High,156,73,92,59,-3,26,11,6500,2.6,400,99650,Doctoral or professional degree,Very high
-19-3091,Anthropologists and Archeologists,75,High,157,75,68,80,1,30,4,10200,6,800,70770,Master's degree,Very high
+41-1012,First-Line Supervisors of Non-Retail Sales Workers,75,Very high,154,78,60,86,5,18,4,311900,0.5,21700,87520,High school diploma or equivalent,Very high
+21-2021,"Directors, Religious Activities and Education",75,Very high,155,70,73,81,-7,19,2,141900,3.3,13000,52100,Bachelor's degree,Very high
+25-1061,"Anthropology and Archeology Teachers, Postsecondary",75,Very high,156,73,92,59,-3,26,11,6500,2.6,400,99650,Doctoral or professional degree,Very high
+19-3091,Anthropologists and Archeologists,75,Very high,157,75,68,80,1,30,4,10200,6,800,70770,Master's degree,Very high
 19-1021,Biochemists and Biophysicists,74,High,158,70,81,72,-6,24,2,35200,12.3,2900,127410,Doctoral or professional degree,Very high
 29-1051,Pharmacists,74,High,159,64,85,74,-15,21,1,325200,5.2,12500,140910,Doctoral or professional degree,High
 21-1012,"Educational, Guidance, and Career Counselors and Advisors",74,High,160,52,93,78,-33,34,5,389500,2.9,27800,64330,Master's degree,Very high
@@ -356,12 +356,12 @@ soc,occupation,hl_index,tier,rank_of_756,theory_percentile,copilot_percentile,cl
 43-5051,Postal Service Clerks,50,High,355,51,74,27,0,21,0,70900,-0.3,5300,62130,No formal educational credential,High
 29-1181,Audiologists,50,High,356,71,52,27,32,22,0,14200,11,600,95780,Doctoral or professional degree,High
 17-2041,Chemical Engineers,50,High,357,63,61,27,19,13,0,21900,4.7,1100,125040,Bachelor's degree,High
-39-3012,Gambling and Sports Book Writers and Runners,50,Moderate,358,43,79,27,-10,22,0,9600,1.8,1400,34980,High school diploma or equivalent,High
-17-3021,Aerospace Engineering and Operations Technologists and Technicians,50,Moderate,359,47,75,27,-4,12,0,11600,11.9,1100,82890,Associate's degree,High
-51-7032,"Patternmakers, Wood",50,Moderate,360,46,43,60,-5,20,1,600,-2,100,49630,High school diploma or equivalent,Moderate
-33-9021,Private Detectives and Investigators,50,Moderate,361,61,61,27,17,17,0,39500,5.5,3200,51220,High school diploma or equivalent,High
-43-5021,Couriers and Messengers,50,Moderate,362,40,44,64,-14,17,1,228900,8,23800,39200,High school diploma or equivalent,Moderate
-47-1011,First-Line Supervisors of Construction Trades and Extraction Workers,50,Moderate,363,51,37,60,3,15,1,913300,5,67000,79920,High school diploma or equivalent,Moderate
+39-3012,Gambling and Sports Book Writers and Runners,50,High,358,43,79,27,-10,22,0,9600,1.8,1400,34980,High school diploma or equivalent,High
+17-3021,Aerospace Engineering and Operations Technologists and Technicians,50,High,359,47,75,27,-4,12,0,11600,11.9,1100,82890,Associate's degree,High
+51-7032,"Patternmakers, Wood",50,High,360,46,43,60,-5,20,1,600,-2,100,49630,High school diploma or equivalent,Moderate
+33-9021,Private Detectives and Investigators,50,High,361,61,61,27,17,17,0,39500,5.5,3200,51220,High school diploma or equivalent,High
+43-5021,Couriers and Messengers,50,High,362,40,44,64,-14,17,1,228900,8,23800,39200,High school diploma or equivalent,Moderate
+47-1011,First-Line Supervisors of Construction Trades and Extraction Workers,50,High,363,51,37,60,3,15,1,913300,5,67000,79920,High school diploma or equivalent,Moderate
 29-1215,Family Medicine Physicians,49,Moderate,364,63,58,27,21,13,2,114300,3.3,2900,244180,Doctoral or professional degree,High
 49-2094,"Electrical and Electronics Repairers, Commercial and Industrial Equipment",49,Moderate,365,50,71,27,1,20,0,65500,0.3,4700,74090,Postsecondary nondegree award,Moderate
 11-3121,Human Resources Managers,49,Moderate,366,73,47,27,36,26,0,224900,5.5,16800,149280,Bachelor's degree,High
@@ -595,12 +595,12 @@ soc,occupation,hl_index,tier,rank_of_756,theory_percentile,copilot_percentile,cl
 49-9011,Mechanical Door Repairers,25,Moderate,594,23,25,27,-3,25,0,28400,6.4,2100,55720,High school diploma or equivalent,Low
 51-4061,"Model Makers, Metal and Plastic",25,Moderate,595,29,20,27,5,16,0,2600,-17.3,200,63340,High school diploma or equivalent,Low
 53-7121,"Tank Car, Truck, and Ship Loaders",25,Moderate,596,23,26,27,-4,19,0,12800,2.8,1300,58870,No formal educational credential,Low
-49-9071,"Maintenance and Repair Workers, General",25,Low,597,24,24,27,-1,30,0,1621800,4.2,148700,49590,High school diploma or equivalent,Low
-51-9023,"Mixing and Blending Machine Setters, Operators, and Tenders",25,Low,598,22,25,27,-4,19,1,97300,-6.1,7900,48990,High school diploma or equivalent,Low
-51-9194,Etchers and Engravers,25,Low,599,21,26,27,-6,30,0,8900,-0.7,800,43310,High school diploma or equivalent,Low
-31-1133,Psychiatric Aides,25,Low,600,27,19,27,4,17,0,36900,1.9,4900,44910,High school diploma or equivalent,Low
-49-9092,Commercial Divers,25,Low,601,19,27,27,-8,25,0,4000,4.8,400,72990,Postsecondary nondegree award,Low
-51-7041,"Sawing Machine Setters, Operators, and Tenders, Wood",25,Low,602,10,36,27,-22,24,0,41200,-1,4500,42770,High school diploma or equivalent,Low
+49-9071,"Maintenance and Repair Workers, General",25,Moderate,597,24,24,27,-1,30,0,1621800,4.2,148700,49590,High school diploma or equivalent,Low
+51-9023,"Mixing and Blending Machine Setters, Operators, and Tenders",25,Moderate,598,22,25,27,-4,19,1,97300,-6.1,7900,48990,High school diploma or equivalent,Low
+51-9194,Etchers and Engravers,25,Moderate,599,21,26,27,-6,30,0,8900,-0.7,800,43310,High school diploma or equivalent,Low
+31-1133,Psychiatric Aides,25,Moderate,600,27,19,27,4,17,0,36900,1.9,4900,44910,High school diploma or equivalent,Low
+49-9092,Commercial Divers,25,Moderate,601,19,27,27,-8,25,0,4000,4.8,400,72990,Postsecondary nondegree award,Low
+51-7041,"Sawing Machine Setters, Operators, and Tenders, Wood",25,Moderate,602,10,36,27,-22,24,0,41200,-1,4500,42770,High school diploma or equivalent,Low
 33-2011,Firefighters,24,Low,603,25,21,27,1,30,0,355300,3.7,26800,59280,Postsecondary nondegree award,Low
 47-4021,Elevator and Escalator Installers and Repairers,24,Low,604,29,16,27,7,20,0,24700,5.7,1900,109910,High school diploma or equivalent,Low
 29-1292,Dental Hygienists,24,Low,605,30,15,27,9,18,1,225300,8,15000,98100,Associate's degree,Low
