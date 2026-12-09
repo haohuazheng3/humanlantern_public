@@ -46,6 +46,8 @@ export interface PostData {
   preset?: string;
   /** NY Fed major name(s), "|" separated for comparison pages. */
   major?: string;
+  /** Book list pages: the titles the page lists, in order (emitted as an ItemList of Book). */
+  books?: { name: string; author: string; year: number; url: string }[];
 }
 
 export interface Post {

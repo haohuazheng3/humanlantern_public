@@ -552,7 +552,8 @@ async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }
   const ld: unknown[] = [articleLd(post, url)];
   if (toolName) ld.push(webAppLd(toolName, post.description, url, lang));
   if (post.faq.length) ld.push(faqLd(post.faq));
-  if (post.data?.kind === "explorer" && post.data.preset === "all")
+  // The flagship index page and the statistics page are both built on the full AI Exposure Index.
+  if ((post.data?.kind === "explorer" && post.data.preset === "all") || post.data?.kind === "stats" || (post.data?.kind === "compare" && !post.data.major))
     ld.push(
       datasetLd({
         name: INDEX_NAME,
@@ -564,8 +565,8 @@ async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }
         variables: ["AI Exposure Index (0-100)", "Exposure tier", "Rank of 756", "Tasks seen in real AI use", "BLS projected change 2025-35", "Median wage 2025"],
       }),
     );
-  // The flagship table page and the single-major decision pages are both built on the Major Outlook.
-  if (post.data?.kind === "majors" || post.data?.kind === "major")
+  // The flagship table page, the single-major decision pages and the major comparisons are all built on the Major Outlook.
+  if (post.data?.kind === "majors" || post.data?.kind === "major" || (post.data?.kind === "compare" && post.data.major))
     ld.push(
       datasetLd({
         name: MAJOR_OUTLOOK_NAME,
@@ -577,6 +578,25 @@ async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }
         variables: ["Unemployment rate", "Underemployment rate", "Early-career median wage", "Mid-career median wage", "AI Exposure Index of typical jobs"],
       }),
     );
+  // Book list pages: the listed titles as an ItemList of Book (facts only: title, author, year, publisher page).
+  if (post.data?.kind === "book" && post.data.books?.length)
+    ld.push({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: post.question ?? post.title,
+      numberOfItems: post.data.books.length,
+      itemListElement: post.data.books.map((b, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Book",
+          name: b.name,
+          author: b.author.split(" and ").map((name) => ({ "@type": name === "Human Lantern" ? "Organization" : "Person", name })),
+          datePublished: String(b.year),
+          url: b.url.startsWith("/") ? absoluteUrl(b.url) : b.url,
+        },
+      })),
+    });
   const dataTool = !tool ? <DataTool post={post} links={links} /> : null;
   const longForm = post.level === "B" || toc.length >= 5;
 
