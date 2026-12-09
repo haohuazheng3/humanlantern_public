@@ -51,6 +51,27 @@ function refuse(): void {
   if (running) location.reload();
 }
 
+/*
+ * AI-source visits: ChatGPT links carry utm_source=chatgpt.com (often with no referrer); other
+ * assistants show up as referrers. One ai_referral event per session, so the "AI source" channel
+ * can be counted on its own.
+ */
+const AI_SOURCES = ["chatgpt.com", "openai.com", "perplexity.ai", "copilot.microsoft.com", "gemini.google.com", "claude.ai", "you.com"];
+function reportAiReferral(): void {
+  try {
+    if (sessionStorage.getItem("hl_ai_ref")) return;
+    const utm = new URLSearchParams(location.search).get("utm_source")?.toLowerCase() ?? "";
+    let ref = "";
+    try {
+      ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : "";
+    } catch {}
+    const hit = AI_SOURCES.find((d) => utm === d || utm.endsWith(`.${d}`) || ref === d || ref.endsWith(`.${d}`));
+    if (!hit) return;
+    sessionStorage.setItem("hl_ai_ref", hit);
+    window.fw?.("event", "ai_referral", { source: hit, via: utm ? "utm" : "referrer", path: location.pathname });
+  } catch {}
+}
+
 /** Inject the FlowGlance snippet once (the only analytics on this site). */
 export function loadFlowGlance(): void {
   if (!FW_KEY || typeof document === "undefined" || window.__hlAnalyticsLoaded) return;
@@ -59,7 +80,10 @@ export function loadFlowGlance(): void {
   s.defer = true;
   s.src = "https://flowglance.com/fw.js";
   s.setAttribute("data-site", FW_KEY);
-  s.onload = () => window.dispatchEvent(new Event(ANALYTICS_LOADED_EVENT));
+  s.onload = () => {
+    window.dispatchEvent(new Event(ANALYTICS_LOADED_EVENT));
+    reportAiReferral();
+  };
   document.head.appendChild(s);
 }
 

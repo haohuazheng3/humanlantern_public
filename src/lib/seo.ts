@@ -170,7 +170,8 @@ export function articleLd(post: Post, url: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: post.title,
+    headline: post.question ?? post.title,
+    ...(post.question ? { alternativeHeadline: post.title } : {}),
     description: post.description,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
@@ -205,5 +206,25 @@ export function webAppLd(name: string, description: string, url: string, lang: L
     inLanguage: LANG_META[lang].htmlLang,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: { "@id": ORG_ID },
+  };
+}
+
+/** A Human Lantern dataset published on a page, with its CSV download. */
+export function datasetLd(input: { name: string; description: string; url: string; csv: string; dateModified: string; keywords: string[]; variables: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.url),
+    creator: { "@type": "Organization", "@id": ORG_ID, name: SITE.name, url: SITE.url },
+    publisher: { "@id": ORG_ID },
+    dateModified: input.dateModified,
+    keywords: input.keywords,
+    variableMeasured: input.variables,
+    spatialCoverage: "United States",
+    temporalCoverage: "2025/2035",
+    isAccessibleForFree: true,
+    distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: absoluteUrl(input.csv) }],
   };
 }

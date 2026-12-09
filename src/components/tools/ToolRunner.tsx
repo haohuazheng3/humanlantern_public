@@ -94,7 +94,7 @@ export function CopyButton({ text, toolId }: { text: string; toolId: string }) {
   );
 }
 
-function ChapterCard({ toolId, chapter: ch, price, result, base = "" }: { toolId: string; chapter: ChapterInfo; price: string; result?: string; base?: string }) {
+export function ChapterCard({ toolId, chapter: ch, price, result, base = "" }: { toolId: string; chapter: ChapterInfo; price: string; result?: string; base?: string }) {
   return (
     <div className="slab-ink mt-5 px-5 py-4 font-sans">
       <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#ff9b57]">The full chapter · {ch.id}</p>

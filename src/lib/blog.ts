@@ -35,6 +35,19 @@ export interface PostVerdict {
   points: string[];
 }
 
+/** Which Human Lantern dataset a page is built on (drives its tool and data blocks). */
+export interface PostData {
+  kind: "occupation" | "switch" | "explorer" | "majors" | "major" | "compare" | "stats" | "book";
+  /** Main occupation (SOC code) for occupation and switch pages. */
+  soc?: string;
+  /** Further SOC codes the page also answers for (merged synonyms, e.g. proofreaders on the editors page). */
+  also?: string[];
+  /** Explorer preset id (src/lib/hl-data.ts PRESETS). */
+  preset?: string;
+  /** NY Fed major name(s), "|" separated for comparison pages. */
+  major?: string;
+}
+
 export interface Post {
   lang: Lang;
   slug: string;
@@ -54,6 +67,19 @@ export interface Post {
   /** Intent level from the keyword plan: A = tool/action, B = decision. */
   level: "A" | "B" | null;
   verdict: PostVerdict | null;
+  /** AEO base v3: the question the page answers (its H1). */
+  question: string | null;
+  /** AEO base v3: the 40–80 word answer capsule, first block under the H1. */
+  answer: string | null;
+  takeaways: string[];
+  /** One line: what the page's numbers rest on (shown under the capsule). */
+  method: string | null;
+  /** Previous / next question in the same cluster: "<category>/<slug>". */
+  prev: string | null;
+  next: string | null;
+  data: PostData | null;
+  bestFor: string | null;
+  notFor: string | null;
   body: string;
   format: "md" | "mdx";
   wordCount: number;
@@ -88,7 +114,8 @@ export function extractHeadings(body: string): { id: string; text: string }[] {
 }
 
 function load(): Post[] {
-  if (cache) return cache;
+  // in development re-read the folder each time, so a newly written article shows without a restart
+  if (cache && process.env.NODE_ENV === "production") return cache;
   const posts: Post[] = [];
   for (const lang of LOCALES) {
     const langRoot = path.join(ROOT, lang);
@@ -123,6 +150,15 @@ function load(): Post[] {
             data.verdict && typeof data.verdict === "object" && typeof data.verdict.answer === "string"
               ? { answer: String(data.verdict.answer), points: Array.isArray(data.verdict.points) ? data.verdict.points.map(String) : [] }
               : null,
+          question: typeof data.question === "string" ? data.question : null,
+          answer: typeof data.answer === "string" ? data.answer.trim() : null,
+          takeaways: Array.isArray(data.takeaways) ? data.takeaways.map(String) : [],
+          method: typeof data.method === "string" ? data.method : null,
+          prev: typeof data.prev === "string" ? data.prev : null,
+          next: typeof data.next === "string" ? data.next : null,
+          data: data.data && typeof data.data === "object" && typeof data.data.kind === "string" ? (data.data as PostData) : null,
+          bestFor: typeof data.bestFor === "string" ? data.bestFor : null,
+          notFor: typeof data.notFor === "string" ? data.notFor : null,
           body: content,
           format: m[2] === "md" ? "md" : "mdx",
           wordCount: words,
@@ -208,4 +244,23 @@ export function livePaths(lang: Lang): Set<string> {
   for (const c of CATEGORIES) if (postsInCategory(lang, c.slug).length) paths.add(localePath(lang, `/blog/${c.slug}`));
   for (const p of publishedPosts(lang)) paths.add(postUrl(p));
   return paths;
+}
+
+/** Live occupation pages and major pages by SOC code / "major:<name>", for linking data tables to them. */
+export function dataLinks(lang: Lang): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const p of publishedPosts(lang)) {
+    const d = p.data;
+    if (!d) continue;
+    if (d.kind === "occupation" && d.soc) for (const s of [d.soc, ...(d.also ?? [])]) if (!out.has(s)) out.set(s, postUrl(p));
+    if (d.kind === "major" && d.major) out.set(`major:${d.major}`, postUrl(p));
+  }
+  return out;
+}
+
+/** "<category>/<slug>" → the live post, for cluster prev/next links. */
+export function postByRef(lang: Lang, ref: string | null): Post | undefined {
+  if (!ref) return undefined;
+  const [category, slug] = ref.split("/");
+  return publishedPosts(lang).find((p) => p.category === category && p.slug === slug);
 }

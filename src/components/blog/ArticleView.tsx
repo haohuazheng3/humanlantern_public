@@ -12,9 +12,26 @@ import { toolById, toolChapters } from "@/content/tools";
 import type { Tool } from "@/content/tools/types";
 import { ToolRunner, type ChapterInfo } from "@/components/tools/ToolRunner";
 import { CATALOG_ID, ToolCatalog } from "@/components/tools/ToolCatalog";
-import { autolinkTerms, livePaths, postUrl, relatedPosts, type Post } from "@/lib/blog";
+import { autolinkTerms, dataLinks, livePaths, postByRef, postUrl, relatedPosts, type Post } from "@/lib/blog";
+import {
+  ExplorerTable,
+  HlEducation,
+  HlGroups,
+  HlMajorJobs,
+  HlMajors,
+  HlMoves,
+  HlOutlook,
+  HlRows,
+  HlScore,
+  HlTasks,
+  HlTiers,
+  MajorTable,
+} from "@/components/data/HlBlocks";
+import { ExposureCheck } from "@/components/data/ExposureCheck";
+import { SwitchFinder } from "@/components/data/SwitchFinder";
+import { INDEX_CSV, INDEX_NAME, MAJORS_CSV, MAJOR_OUTLOOK_NAME, movesFrom, occ, shortTitle, taskStatus, tasksOf } from "@/lib/hl-data";
 import { renderMdx } from "@/lib/mdx";
-import { articleLd, faqLd, webAppLd } from "@/lib/seo";
+import { absoluteUrl, articleLd, datasetLd, faqLd, webAppLd } from "@/lib/seo";
 import { BOOK } from "@/lib/site";
 import { getDict } from "@/i18n";
 import { LANG_META, localePath, type Lang } from "@/i18n/config";
@@ -29,7 +46,7 @@ function formatDate(iso: string, lang: Lang) {
  * MDX components available to articles (see content/blog/en/ai-and-jobs/article-template.mdx).
  * They reuse the book's own blocks, so a guide reads like a page of the book.
  */
-function mdxComponents(lang: Lang, tool: Tool | null): Record<string, ComponentType<Record<string, unknown>>> {
+function mdxComponents(lang: Lang, tool: Tool | null, links: Map<string, string> = new Map()): Record<string, ComponentType<Record<string, unknown>>> {
   const t = getDict(lang);
   const block = (b: Block) => <BlockView b={b} lang={lang} sourceLabel={t.sample.sources} />;
   const textOf = (children: ReactNode) => (typeof children === "string" ? children : "");
@@ -167,7 +184,28 @@ function mdxComponents(lang: Lang, tool: Tool | null): Record<string, ComponentT
       <table>{children}</table>
     </div>
   );
-  return { Evidence, Prompt, Drill, Mistake, Compare, Say, Truth, Callout, Photo, BookCTA, TaskTable, a: A, table: Table } as unknown as Record<string, ComponentType<Record<string, unknown>>>;
+  /* Human Lantern dataset blocks (src/components/data/HlBlocks.tsx); occupation and major names link to their live pages. */
+  const data = {
+    HlScore,
+    HlTasks,
+    HlOutlook,
+    HlTiers,
+    HlEducation,
+    HlGroups,
+    HlRows: (p: { socs: string; title?: string }) => <HlRows {...p} links={links} />,
+    HlMoves: (p: { soc: string; limit?: string; lower?: string; title?: string }) => <HlMoves {...p} links={links} />,
+    HlMajors: (p: { names: string; title?: string }) => <HlMajors {...p} links={links} />,
+    HlMajorJobs: (p: { name: string }) => <HlMajorJobs {...p} links={links} />,
+    HlExplorer: ({ preset }: { preset: string }) => (
+      <div className="not-prose my-8">
+        <ExplorerTable preset={preset} links={links} tools={false} />
+      </div>
+    ),
+  };
+  return { Evidence, Prompt, Drill, Mistake, Compare, Say, Truth, Callout, Photo, BookCTA, TaskTable, a: A, table: Table, ...data } as unknown as Record<
+    string,
+    ComponentType<Record<string, unknown>>
+  >;
 }
 
 /** Plain text of MDX children (prompts are copy-paste text, so formatting is dropped on purpose). */
@@ -229,6 +267,7 @@ function VerdictCard({ answer, points, lang }: { answer: string; points: string[
 }
 
 export async function ArticleView({ post, preview = false }: { post: Post; preview?: boolean }) {
+  if (post.answer) return <AnswerArticle post={post} preview={preview} />;
   const lang = post.lang;
   const t = getDict(lang);
   const cat = categoryBySlug(post.category)!;
@@ -378,6 +417,318 @@ export async function ArticleView({ post, preview = false }: { post: Post; previ
                     <Link key={postUrl(r)} href={postUrl(r)} className="slab slab-hover p-5">
                       <span className="text-[0.78rem] font-semibold text-accent-text">{categoryBySlug(r.category)?.copy[lang].name}</span>
                       <span className="mt-2 block text-[1.02rem] font-semibold leading-snug text-ink">{r.title}</span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+          </article>
+
+          <aside className="hidden lg:block">
+            <div className="sticky top-28 space-y-4">
+              {toc.length >= 3 ? (
+                <nav aria-label={t.blog.onThisPage} className="slab p-5">
+                  <p className="eyebrow">{t.blog.onThisPage}</p>
+                  <ol className="mt-3 space-y-1.5 text-[0.9rem]">
+                    {toc.map((h) => (
+                      <li key={h.id}>
+                        <a href={`#${h.id}`} className="block rounded-lg px-2 py-1 text-ink-3 hover:bg-slab-2 hover:text-ink">
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              ) : null}
+              <div className="slab p-5">
+                <p className="text-[0.95rem] font-semibold text-ink">{book(lang).title}</p>
+                <p className="mt-1 text-[0.86rem] text-ink-3">{t.common.chaptersN(chapterCount(lang))}</p>
+                <BuyButton lang={lang} t={t} size="md" className="btn-block mt-4" />
+                <Link href={localePath(lang, "/book/sample")} className="btn btn-quiet btn-sm btn-block mt-2">
+                  {t.buy.readSample}
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </Container>
+    </>
+  );
+}
+
+const TOOL_NAME: Partial<Record<string, string>> = {
+  occupation: "Human Lantern Job Exposure Check",
+  switch: "Human Lantern Career Switch Finder",
+  explorer: "Human Lantern AI Exposure Explorer",
+  majors: "Human Lantern Major Outlook 2026",
+};
+
+function chapterInfo(lang: Lang, id: string): ChapterInfo | null {
+  const c = chapterById(lang, id);
+  return c ? { id: c.id, title: c.title.replace(/\n/g, " "), page: c.page, teaser: plain(c.truth) } : null;
+}
+
+/** The tool a v3 page opens with, built from the Human Lantern datasets (A-level pages). */
+function DataTool({ post, links }: { post: Post; links: Map<string, string> }) {
+  const d = post.data;
+  const lang = post.lang;
+  if (!d) return null;
+  const id = `${post.category}-${post.slug}`;
+  if (d.kind === "occupation" && d.soc) {
+    const o = occ(d.soc);
+    const ch = { high: chapterInfo(lang, "8.1"), mid: chapterInfo(lang, "4.8"), low: chapterInfo(lang, "5.5") };
+    if (!o || !ch.high || !ch.mid || !ch.low) return null;
+    const next = postByRef(lang, post.next);
+    return (
+      <ExposureCheck
+        id={id}
+        occupation={shortTitle(o)}
+        index={o.index}
+        rank={o.rank}
+        tier={o.tier}
+        tasks={tasksOf(d.soc).map(([t, p, core]) => ({ t, s: taskStatus(p), core: core === 1 }))}
+        chapters={{ high: ch.high, mid: ch.mid, low: ch.low }}
+        price={BOOK.priceLabel}
+        nextHref={next ? postUrl(next) : undefined}
+        nextLabel={next ? (next.question ?? next.title) : undefined}
+      />
+    );
+  }
+  if (d.kind === "switch" && d.soc) {
+    const o = occ(d.soc);
+    const ch = chapterInfo(lang, "8.1");
+    if (!o || !ch) return null;
+    const moves = movesFrom(d.soc).map((m) => ({
+      soc: m.soc,
+      title: m.title,
+      match: m.match,
+      index: m.index,
+      tier: m.tier,
+      change: m.change,
+      wage: m.wage,
+      education: m.education,
+      edu: m.edu,
+      href: links.get(m.soc),
+    }));
+    return <SwitchFinder id={id} source={shortTitle(o)} sourceIndex={o.index} moves={moves} chapter={ch} price={BOOK.priceLabel} />;
+  }
+  if (d.kind === "explorer" && d.preset) return <ExplorerTable preset={d.preset} links={links} />;
+  if (d.kind === "majors") return <MajorTable links={links} />;
+  return null;
+}
+
+function ytd(iso: string) {
+  return iso.slice(0, 4);
+}
+
+/*
+ * AEO base v3 layout: H1 = the question, then the answer capsule (plain server-rendered text),
+ * Key takeaways, a visible "Last updated · Method/Source" line, the tool (A) or verdict card (B),
+ * the article, FAQ, previous/next question in the cluster and a "Cite this page" block.
+ */
+async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }) {
+  const lang = post.lang;
+  const t = getDict(lang);
+  const cat = categoryBySlug(post.category)!;
+  const catName = cat.copy[lang].name;
+  const url = postUrl(post);
+  const abs = absoluteUrl(url);
+  const tool = toolById(post.tool);
+  const links = dataLinks(lang);
+  const body = await renderMdx(post.body, { format: post.format, components: mdxComponents(lang, tool, links), autolink: autolinkTerms(lang), self: url });
+  const related = relatedPosts(post, 3);
+  const question = post.question ?? post.title;
+  const prev = postByRef(lang, post.prev);
+  const next = postByRef(lang, post.next);
+  const toc = post.headings;
+  const chapterMap: Record<string, ChapterInfo> = {};
+  if (tool) for (const id of toolChapters(tool)) {
+    const c = chapterInfo(lang, id);
+    if (c) chapterMap[id] = c;
+  }
+  const blogHref = localePath(lang, "/blog");
+  const catHref = localePath(lang, `/blog/${cat.slug}`);
+  const toolName = tool?.name ?? (post.data ? TOOL_NAME[post.data.kind] : undefined);
+  const ld: unknown[] = [articleLd(post, url)];
+  if (toolName) ld.push(webAppLd(toolName, post.description, url, lang));
+  if (post.faq.length) ld.push(faqLd(post.faq));
+  if (post.data?.kind === "explorer" && post.data.preset === "all")
+    ld.push(
+      datasetLd({
+        name: INDEX_NAME,
+        description: post.description,
+        url,
+        csv: INDEX_CSV,
+        dateModified: post.updatedAt,
+        keywords: ["AI exposure", "occupations", "generative AI", "labor market", "BLS"],
+        variables: ["AI Exposure Index (0-100)", "Exposure tier", "Rank of 756", "Tasks seen in real AI use", "BLS projected change 2025-35", "Median wage 2025"],
+      }),
+    );
+  if (post.data?.kind === "majors")
+    ld.push(
+      datasetLd({
+        name: MAJOR_OUTLOOK_NAME,
+        description: post.description,
+        url,
+        csv: MAJORS_CSV,
+        dateModified: post.updatedAt,
+        keywords: ["college majors", "AI exposure", "unemployment by major", "underemployment", "NY Fed"],
+        variables: ["Unemployment rate", "Underemployment rate", "Early-career median wage", "Mid-career median wage", "AI Exposure Index of typical jobs"],
+      }),
+    );
+  const dataTool = !tool ? <DataTool post={post} links={links} /> : null;
+  const longForm = post.level === "B" || toc.length >= 5;
+
+  return (
+    <>
+      {!preview ? <JsonLd data={ld} /> : null}
+      <Container className="pt-10 sm:pt-14">
+        {preview ? <p className="tag tag-accent mb-4">Preview · {post.draft ? "draft" : `scheduled ${post.publishedAt}`} · not public</p> : null}
+        <Breadcrumbs
+          compact
+          items={[
+            { name: t.blog.eyebrow, path: blogHref },
+            { name: catName, path: catHref },
+            { name: question, path: url },
+          ]}
+        />
+        <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+          <article className="min-w-0">
+            <header className="max-w-3xl">
+              <Link href={catHref} className="eyebrow eyebrow-accent hover:underline">
+                {catName}
+              </Link>
+              <h1 className="display mt-3 text-[1.85rem] leading-[1.12] text-ink sm:text-[2.6rem]">{question}</h1>
+              <p className="answer-capsule mt-5">{post.answer}</p>
+              {post.takeaways.length ? (
+                <section aria-labelledby="key-takeaways" className="slab-inset mt-6 px-5 py-4">
+                  <h2 id="key-takeaways" className="eyebrow">
+                    Key takeaways
+                  </h2>
+                  <ul className="mt-2 space-y-2">
+                    {post.takeaways.map((k) => (
+                      <li key={k} className="flex gap-3 text-[0.98rem] leading-relaxed text-ink-2">
+                        <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                        <span>{k}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+              <p className="mt-4 font-sans text-[0.84rem] leading-relaxed text-ink-4">
+                <span>
+                  Last updated: <time dateTime={post.updatedAt}>{formatDate(post.updatedAt, lang)}</time>
+                </span>
+                {post.method ? <span> · Method/Source: {post.method}</span> : null}
+                <span>
+                  {" "}
+                  · By{" "}
+                  <Link href={localePath(lang, "/about")} className="text-ink-3 hover:text-ink">
+                    Human Lantern
+                  </Link>
+                </span>
+              </p>
+            </header>
+
+            {tool ? (
+              <div className="mt-7">
+                <ToolRunner tool={tool} chapters={chapterMap} price={BOOK.priceLabel} base={lang === "en" ? "" : `/${lang}`} />
+              </div>
+            ) : dataTool ? (
+              <div className="mt-7">{dataTool}</div>
+            ) : null}
+
+            {post.verdict ? <VerdictCard answer={post.verdict.answer} points={post.verdict.points} lang={lang} /> : null}
+
+            {post.bestFor || post.notFor ? (
+              <section aria-label="Who this is for" className="mt-6 grid gap-3 sm:grid-cols-2">
+                {post.bestFor ? (
+                  <div className="slab-inset px-5 py-4">
+                    <p className="eyebrow text-ok">Best for</p>
+                    <p className="mt-1.5 text-[0.98rem] leading-relaxed text-ink-2">{post.bestFor}</p>
+                  </div>
+                ) : null}
+                {post.notFor ? (
+                  <div className="slab-inset px-5 py-4">
+                    <p className="eyebrow text-bad">Not for</p>
+                    <p className="mt-1.5 text-[0.98rem] leading-relaxed text-ink-2">{post.notFor}</p>
+                  </div>
+                ) : null}
+              </section>
+            ) : null}
+
+            {longForm && toc.length >= 3 ? (
+              <nav aria-label={t.blog.onThisPage} className="slab-inset mt-8 p-5 lg:hidden">
+                <p className="eyebrow">{t.blog.onThisPage}</p>
+                <ol className="mt-2 space-y-1 text-[0.95rem]">
+                  {toc.map((h) => (
+                    <li key={h.id}>
+                      <a href={`#${h.id}`} className="text-ink-3 hover:text-ink">
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            ) : null}
+
+            <div className="slab mt-8 px-5 py-8 sm:px-10 sm:py-12">
+              <div className="prose-book">{body}</div>
+            </div>
+
+            {post.faq.length ? (
+              <section className="mt-10" aria-labelledby="faq">
+                <h2 id="faq" className="headline mb-5 text-[1.7rem] text-ink">
+                  {t.blog.faq}
+                </h2>
+                <FaqList faqs={post.faq} lang={lang} />
+              </section>
+            ) : null}
+
+            {prev || next ? (
+              <nav aria-label="More questions in this series" className="mt-10 grid gap-4 sm:grid-cols-2">
+                {prev ? (
+                  <Link href={postUrl(prev)} className="slab slab-hover p-5">
+                    <span className="text-[0.78rem] font-semibold text-ink-4">← Previous question</span>
+                    <span className="mt-2 block text-[1.02rem] font-semibold leading-snug text-ink">{prev.question ?? prev.title}</span>
+                  </Link>
+                ) : (
+                  <span className="hidden sm:block" />
+                )}
+                {next ? (
+                  <Link href={postUrl(next)} className="slab slab-hover p-5 sm:text-right">
+                    <span className="text-[0.78rem] font-semibold text-ink-4">Next question →</span>
+                    <span className="mt-2 block text-[1.02rem] font-semibold leading-snug text-ink">{next.question ?? next.title}</span>
+                  </Link>
+                ) : null}
+              </nav>
+            ) : null}
+
+            <section aria-labelledby="cite-this-page" className="slab-inset mt-10 px-5 py-4 font-sans">
+              <h2 id="cite-this-page" className="eyebrow">
+                Cite this page
+              </h2>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2">
+                Human Lantern. ({ytd(post.updatedAt)}). <em>{question}</em>
+                {/[?!.]$/.test(question) ? "" : "."} {abs}
+              </p>
+              <p className="mt-2 select-all break-words rounded-lg bg-slab-2 px-3 py-2 font-mono text-[0.8rem] text-ink-3">
+                {`Human Lantern. (${ytd(post.updatedAt)}). ${question}${/[?!.]$/.test(question) ? "" : "."} ${abs}`}
+              </p>
+            </section>
+
+            <BookCard lang={lang} chapter={post.chapters[0]} />
+
+            {related.length ? (
+              <section className="mt-10" aria-labelledby="related">
+                <h2 id="related" className="eyebrow">
+                  {t.blog.related}
+                </h2>
+                <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                  {related.map((r) => (
+                    <Link key={postUrl(r)} href={postUrl(r)} className="slab slab-hover p-5">
+                      <span className="text-[0.78rem] font-semibold text-accent-text">{categoryBySlug(r.category)?.copy[lang].name}</span>
+                      <span className="mt-2 block text-[1.02rem] font-semibold leading-snug text-ink">{r.question ?? r.title}</span>
                     </Link>
                   ))}
                 </div>

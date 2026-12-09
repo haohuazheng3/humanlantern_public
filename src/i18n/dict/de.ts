@@ -381,6 +381,19 @@ export const de: Dict = {
       "Wir haben angefangen, weil die lautesten Stimmen zu dem Thema etwas verkaufen wollten. Manche verkauften Angst, weil Angst Klicks bringt. Andere verkauften Hoffnung, in Form von Kursen und Einkommensmaschen. Kaum jemand ging von der Studienlage aus, und fast niemand sagte einer verunsicherten 24-Jährigen, was sie am Montag konkret tun kann.",
       "Also haben wir die Forschung gelesen: Feldexperimente mit echten Beschäftigten, Arbeitsmarktstatistiken, Umfragen zur KI-Nutzung, die Studien, die alle zitieren, und die, die alle falsch zitieren. Dann haben wir aufgeschrieben, was das für die Karriere, das Einkommen und die innere Verfassung eines einzelnen Menschen bedeutet, eine Seite nach der anderen.",
     ],
+    definition:
+      "Human Lantern ist ein unabhängiger Verlag für forschungsbasierte Karriere-Orientierung und offene Daten, der Studierenden und Berufseinsteigern mit Sorgen wegen KI zeigt, welche Teile ihrer Arbeit KI erreicht, und ihnen hilft, den nächsten Schritt zu wählen.",
+    keyFactsTitle: "Die wichtigsten Fakten",
+    keyFacts: [
+      ["Name", "Human Lantern (humanlantern.com), gegründet 2026"],
+      ["Was es ist", "Ein unabhängiger Verlag für Karriere-Orientierung, kostenlose Tools und offene Daten zu KI und Arbeit"],
+      ["Für wen", "Studierende, Berufseinsteiger, Quereinsteiger und Selbstständige mit Sorgen wegen KI"],
+      ["Das Buch", "„Was KI dir nicht nehmen kann“: E-Book (PDF), 12 Teile, 88 einseitige Kapitel, Ausgaben auf Deutsch, Englisch und Japanisch"],
+      ["Preis", "7,99 US-Dollar einmalig, kein Abo; ein Kauf enthält alle drei Ausgaben; 7 Tage volle Erstattung"],
+      ["Offene Daten", "Human Lantern AI Exposure Index 2026 (756 US-Berufe) und Human Lantern Major Outlook 2026 (73 Studienfächer), als CSV"],
+      ["Quellen", "Nur öffentliche Forschung und Statistik: Anthropic, Microsoft Research, BLS, O*NET, Federal Reserve Bank of New York"],
+      ["Kontakt", "contact@humanlantern.com"],
+    ] as [string, string][],
     nameTitle: "Warum eine Laterne",
     nameBody:
       "Im Dunkeln zeigt dir eine Laterne nicht den ganzen Weg. Sie zeigt dir die nächsten Schritte, und das reicht, um weiterzugehen. Niemand hat eine verlässliche Karte für die nächsten zwanzig Jahre KI. Du brauchst auch keine. Du brauchst genug Licht für deinen nächsten guten Schritt und dann für den danach. Und die andere Hälfte des Namens ist das Entscheidende: „Human“, also menschlich. Urteilsvermögen, Vertrauen und Fürsorge bleiben menschlich, und genau das trägt dich.",

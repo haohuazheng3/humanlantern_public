@@ -853,3 +853,114 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Human Lantern data blocks (src/components/data): server-rendered tables with method notes. */
+@layer components {
+  .hl-data {
+    margin: 1.8em 0;
+    font-family: var(--font-sans);
+  }
+  .hl-data .hl-cap {
+    font-weight: 650;
+    color: var(--ink);
+    font-size: 0.98rem;
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+  }
+  .hl-data .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .hl-data table,
+  .prose-book .hl-data table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin: 0;
+  }
+  .hl-data th,
+  .hl-data td,
+  .prose-book .hl-data th,
+  .prose-book .hl-data td {
+    text-align: left;
+    padding: 0.55rem 0.7rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  .hl-data thead th,
+  .prose-book .hl-data thead th {
+    position: sticky;
+    top: 0;
+    background: var(--slab);
+    color: var(--ink-3);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 650;
+    z-index: 1;
+  }
+  .hl-data tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .hl-data td.num,
+  .hl-data th.num,
+  .prose-book .hl-data td.num,
+  .prose-book .hl-data th.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .hl-data td a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .hl-data .method {
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--ink-4);
+  }
+  .hl-data .method a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .hl-data .method a:hover {
+    color: var(--ink-2);
+  }
+  .tier {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.05rem 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 650;
+    margin-left: 0.25rem;
+    white-space: nowrap;
+  }
+  .tier-vh {
+    background: color-mix(in srgb, var(--bad) 18%, transparent);
+    color: var(--bad);
+  }
+  .tier-h {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent-text);
+  }
+  .tier-m {
+    background: var(--slab-2);
+    color: var(--ink-2);
+  }
+  .tier-l {
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+  .answer-capsule {
+    font-family: var(--font-serif);
+    font-size: 1.16rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+}

@@ -65,7 +65,7 @@ export async function generateMetadata(props: LayoutProps<"/[lang]">): Promise<M
     publisher: SITE.name,
     formatDetection: { telephone: false, email: false, address: false },
     robots: indexable
-      ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
+      ? { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
       : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
     openGraph: { type: "website", siteName: SITE.name, locale: LANG_META[lang].ogLocale, url: `${SITE.url}${localePath(lang, "/")}` },
     twitter: { card: "summary_large_image" },

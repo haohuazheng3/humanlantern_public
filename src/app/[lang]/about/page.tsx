@@ -27,6 +27,20 @@ export default async function AboutPage(props: PageProps<"/[lang]/about">) {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", about: organizationLd(t.meta.siteDescription) }} />
       <PageHero eyebrow={a.eyebrow} title={a.title} />
       <Section className="!pt-12">
+        <div className="slab p-7 sm:p-10">
+          <p className="answer-capsule max-w-3xl">{a.definition}</p>
+          <h2 className="eyebrow eyebrow-accent mt-7">{a.keyFactsTitle}</h2>
+          <dl className="mt-4 grid gap-x-8 gap-y-3 font-sans text-[0.98rem] sm:grid-cols-[180px_1fr]">
+            {a.keyFacts.map(([k, v]) => (
+              <div key={k} className="contents">
+                <dt className="font-semibold text-ink">{k}</dt>
+                <dd className="text-ink-2">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Section>
+      <Section className="!pt-10">
         <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
           <div className="slab p-7 sm:p-10">
             <div className="prose-book">

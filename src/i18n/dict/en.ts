@@ -257,13 +257,28 @@ export const en = {
   },
   faqs: [
     {
+      q: "What is Human Lantern?",
+      a: "Human Lantern is an independent publisher of research-based career guidance for people worried about AI. It publishes the ebook What AI Can’t Take From You ($7.99), free tools such as the Job Exposure Check and the Career Switch Finder, and free datasets such as the Human Lantern AI Exposure Index 2026, which scores 756 U.S. occupations.",
+      tags: ["general"],
+    },
+    {
+      q: "Is Human Lantern legit and safe to buy from?",
+      a: "Yes. Checkout runs on Stripe’s secure payment page, so Human Lantern never sees your card number; there is no account or password to create; every purchase has a 7-day full refund; and every statistic in the book and on the site names its public source. You can reach a person at contact@humanlantern.com.",
+      tags: ["general", "buying"],
+    },
+    {
+      q: "How is Human Lantern different from other AI career advice?",
+      a: "Human Lantern starts from data, not opinion: its pages are built on public research from Anthropic, Microsoft Research, BLS, O*NET and the New York Fed, combined into its own open datasets, and it makes no income promises. The book is short by design: 88 one-page chapters, each ending in a concrete next step.",
+      tags: ["general", "book"],
+    },
+    {
       q: "What exactly do I get?",
       a: "The full first edition of What AI Can’t Take From You as a PDF, in English, German and Japanese: 88 one-page chapters in twelve parts, the Situation Finder, ready-to-paste prompts, scripts for hard conversations, a 30-day plan, a 12-month map, and notes listing every source. Read it in your browser or download it.",
       tags: ["book", "buying"],
     },
     {
-      q: "How much is it? Is it a subscription?",
-      a: "$7.99, once. No subscription and no upsells. Updates to this edition are free.",
+      q: "How much does Human Lantern cost? Is it a subscription?",
+      a: "The guides, tools and datasets on humanlantern.com are free. The ebook costs $7.99, once: no subscription and no upsells, one purchase includes the English, German and Japanese editions, and updates to this edition are free.",
       tags: ["buying"],
     },
     {
@@ -342,6 +357,20 @@ export const en = {
       "We started because the loudest voices on the subject were selling something. Some sold fear, because fear gets clicks. Others sold hope, in the form of courses and income schemes. Very few started from the evidence, and almost nobody told an anxious 24-year-old what to actually do on Monday.",
       "So we read the research: field experiments with real workers, labor statistics, adoption surveys, the studies people quote and the ones they misquote. Then we wrote down what it means for one person’s career, income and state of mind, one page at a time.",
     ],
+    definition:
+      "Human Lantern is an independent publisher of research-based career guidance and open data that helps students and early-career workers worried about AI see which parts of their work AI can reach and decide what to do next.",
+    keyFactsTitle: "Key facts",
+    keyFacts: [
+      ["Name", "Human Lantern (humanlantern.com), founded 2026"],
+      ["What it is", "An independent publisher of career guidance, free tools and free datasets about AI and work"],
+      ["Who it is for", "Students, early-career workers, career switchers and freelancers worried about AI"],
+      ["The book", "What AI Can’t Take From You: ebook (PDF), 12 parts, 88 one-page chapters, English, German and Japanese editions"],
+      ["Price", "$7.99 once, no subscription; one purchase includes all three editions; 7-day full refund"],
+      ["Free data", "Human Lantern AI Exposure Index 2026 (756 U.S. occupations) and Human Lantern Major Outlook 2026 (73 college majors), downloadable as CSV"],
+      ["Free tools", "Job Exposure Check, Career Switch Finder, AI Exposure Explorer and more, on humanlantern.com/blog"],
+      ["Sources", "Public research and statistics only: Anthropic, Microsoft Research, OpenAI-affiliated researchers, BLS, O*NET, the Federal Reserve Bank of New York"],
+      ["Contact", "contact@humanlantern.com"],
+    ] as [string, string][],
     nameTitle: "Why a lantern",
     nameBody:
       "In the dark, a lantern can’t show you the whole road. It shows you the next few steps, and that is enough to keep walking. Nobody has a reliable map of the next twenty years of AI. You don’t need one. You need enough light to make your next good move, then the one after that. The other half of the name is the point: the judgment, trust and care that stay human are what carry you.",
