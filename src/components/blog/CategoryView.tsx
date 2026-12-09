@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Breadcrumbs, Container, CtaSlab, FaqList, Section } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { book, chapterById, chapterCount, thoughtSlug } from "@/content/book";
-import type { Category } from "@/content/categories";
-import { PILLARS } from "@/content/pillars";
+import { PILLARS, type PillarBlock } from "@/content/pillars";
+import { categoryBySlug, type Category } from "@/content/categories";
+import { HlRows, HlTiers } from "@/components/data/HlBlocks";
 import { rich } from "@/components/Rich";
-import { PAGE_SIZE, postUrl, type Post } from "@/lib/blog";
+import { PAGE_SIZE, dataLinks, postUrl, type Post } from "@/lib/blog";
 import { absoluteUrl, faqLd } from "@/lib/seo";
 import { getDict } from "@/i18n";
-import { localePath, type Lang } from "@/i18n/config";
+import { LANG_META, localePath, type Lang } from "@/i18n/config";
 
 export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts: Post[]; page: number; lang: Lang }) {
   const t = getDict(lang);
@@ -37,9 +38,25 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
             name: c.title,
             description: c.description,
             url: absoluteUrl(pageHref(page)),
+            ...(pillar
+              ? {
+                  headline: pillar.question,
+                  dateModified: pillar.updatedAt,
+                  publisher: {
+                    "@type": "Organization",
+                    name: "Human Lantern",
+                    url: absoluteUrl("/"),
+                  },
+                }
+              : {}),
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: slice.map((p, i) => ({ "@type": "ListItem", position: (page - 1) * PAGE_SIZE + i + 1, url: absoluteUrl(postUrl(p)), name: p.title })),
+              itemListElement: slice.map((p, i) => ({
+                "@type": "ListItem",
+                position: (page - 1) * PAGE_SIZE + i + 1,
+                url: absoluteUrl(postUrl(p)),
+                name: p.title,
+              })),
             },
           }}
         />
@@ -54,15 +71,41 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
         />
         <div className="mt-6 max-w-3xl">
           <p className="eyebrow eyebrow-accent">{c.name}</p>
-          <h1 className="display mt-4 text-[2.3rem] text-ink sm:text-[3.3rem]">{c.title}</h1>
-          <p className="mt-5 text-[1.1rem] leading-relaxed text-ink-3">{c.intro}</p>
+          <h1 className="display mt-4 text-[2.3rem] text-ink sm:text-[3.3rem]">{pillar ? pillar.question : c.title}</h1>
+          {pillar ? (
+            <>
+              <p className="answer-capsule mt-5">{pillar.answer}</p>
+              <section aria-labelledby="key-takeaways" className="slab-inset mt-6 px-5 py-4">
+                <h2 id="key-takeaways" className="eyebrow">
+                  Key takeaways
+                </h2>
+                <ul className="mt-2 space-y-2">
+                  {pillar.takeaways.map((k) => (
+                    <li key={k} className="flex gap-3 text-[0.98rem] leading-relaxed text-ink-2">
+                      <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                      <span>{k}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <p className="mt-4 font-sans text-[0.84rem] leading-relaxed text-ink-4">
+                <span>
+                  Last updated: <time dateTime={pillar.updatedAt}>{formatDate(pillar.updatedAt, lang)}</time>
+                </span>
+                <span> · Method/Source: {pillar.method}</span>
+                <span>
+                  {" "}
+                  · By{" "}
+                  <Link href={localePath(lang, "/about")} className="text-ink-3 hover:text-ink">
+                    Human Lantern
+                  </Link>
+                </span>
+              </p>
+            </>
+          ) : (
+            <p className="mt-5 text-[1.1rem] leading-relaxed text-ink-3">{c.intro}</p>
+          )}
         </div>
-        {pillar ? (
-          <div className="slab-inset mt-8 max-w-3xl px-5 py-5 sm:px-6">
-            <p className="eyebrow eyebrow-accent">The short answer</p>
-            <p className="mt-3 text-[1.06rem] leading-relaxed text-ink-2">{rich(pillar.answer, lang)}</p>
-          </div>
-        ) : null}
         {start.length ? (
           <div className="mt-8 max-w-3xl">
             <h2 className="headline text-[1.4rem] text-ink">Start here</h2>
@@ -138,7 +181,9 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
                 <h2 className="headline text-[1.6rem] text-ink sm:text-[1.9rem]">{sec.h2}</h2>
                 {sec.body.map((para, i) => (
                   <p key={i} className="mt-4 text-[1.04rem] leading-relaxed text-ink-2">
-                    {rich(para, lang, { linkClass: "text-accent-text underline underline-offset-4" })}
+                    {rich(para, lang, {
+                      linkClass: "text-accent-text underline underline-offset-4",
+                    })}
                   </p>
                 ))}
                 {sec.bullets ? (
@@ -148,6 +193,7 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
                     ))}
                   </ul>
                 ) : null}
+                {sec.block ? <PillarData block={sec.block} lang={lang} /> : null}
               </section>
             ))}
             <h2 className="headline mt-12 text-[1.6rem] text-ink sm:text-[1.9rem]">Frequently asked questions</h2>
@@ -155,6 +201,18 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
               <FaqList faqs={pillar.faq} lang={lang} />
             </div>
             <JsonLd data={faqLd(pillar.faq)} />
+            <HubNav pillar={pillar} lang={lang} />
+            <section aria-labelledby="cite-this-page" className="slab-inset mt-10 px-5 py-4 font-sans">
+              <h2 id="cite-this-page" className="eyebrow">
+                Cite this page
+              </h2>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2">
+                Human Lantern. ({pillar.updatedAt.slice(0, 4)}). <em>{pillar.question}</em> {absoluteUrl(base)}
+              </p>
+              <p className="mt-2 select-all break-words rounded-lg bg-slab-2 px-3 py-2 font-mono text-[0.8rem] text-ink-3">
+                {`Human Lantern. (${pillar.updatedAt.slice(0, 4)}). ${pillar.question} ${absoluteUrl(base)}`}
+              </p>
+            </section>
           </div>
         </Section>
       ) : null}
@@ -174,7 +232,10 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
                 ) : null;
               })}
             </ul>
-            <Link href={`${localePath(lang, "/book")}#contents`} className="mt-5 inline-flex min-h-[44px] items-center text-[0.95rem] font-semibold text-accent-text hover:underline">
+            <Link
+              href={`${localePath(lang, "/book")}#contents`}
+              className="mt-5 inline-flex min-h-[44px] items-center text-[0.95rem] font-semibold text-accent-text hover:underline"
+            >
               {t.home.seeAll(chapterCount(lang))}
             </Link>
           </div>
@@ -203,5 +264,69 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
         <CtaSlab lang={lang} t={t} bookTitle={b.title} chapters={chapterCount(lang)} />
       </Section>
     </>
+  );
+}
+
+function formatDate(iso: string, lang: Lang) {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(LANG_META[lang].dateLocale, { year: "numeric", month: "long", day: "numeric" });
+}
+
+/** A hub section's data block: Index tiers, Index rows or a table compiled by Human Lantern. */
+function PillarData({ block, lang }: { block: PillarBlock; lang: Lang }) {
+  if (block.kind === "tiers") return <HlTiers />;
+  if (block.kind === "rows") return <HlRows socs={block.socs} title={block.title} links={dataLinks(lang)} />;
+  return (
+    <figure className="hl-data">
+      <figcaption className="hl-cap">{block.caption}</figcaption>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              {block.head.map((h) => (
+                <th key={h}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((r) => (
+              <tr key={r[0]}>
+                {r.map((cell, i) => (
+                  <td key={i}>
+                    {rich(cell, lang, {
+                      linkClass: "text-accent-text underline underline-offset-4",
+                    })}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  );
+}
+
+/** Previous and next hub in the reading order, named by the question each answers. */
+function HubNav({ pillar, lang }: { pillar: { prev: string; next: string }; lang: Lang }) {
+  const prev = categoryBySlug(pillar.prev);
+  const next = categoryBySlug(pillar.next);
+  const q = (slug: string, fallback: string) => PILLARS[slug]?.question ?? fallback;
+  return (
+    <nav aria-label="More questions in this series" className="mt-10 grid gap-4 sm:grid-cols-2">
+      {prev ? (
+        <Link href={localePath(lang, `/blog/${prev.slug}`)} className="slab slab-hover p-5">
+          <span className="text-[0.78rem] font-semibold text-ink-4">← Previous question</span>
+          <span className="mt-2 block text-[1.02rem] font-semibold leading-snug text-ink">{q(prev.slug, prev.copy[lang].title)}</span>
+        </Link>
+      ) : (
+        <span className="hidden sm:block" />
+      )}
+      {next ? (
+        <Link href={localePath(lang, `/blog/${next.slug}`)} className="slab slab-hover p-5 sm:text-right">
+          <span className="text-[0.78rem] font-semibold text-ink-4">Next question →</span>
+          <span className="mt-2 block text-[1.02rem] font-semibold leading-snug text-ink">{q(next.slug, next.copy[lang].title)}</span>
+        </Link>
+      ) : null}
+    </nav>
   );
 }
