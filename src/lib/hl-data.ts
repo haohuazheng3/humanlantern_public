@@ -228,9 +228,9 @@ export const PRESETS: Record<string, Preset> = {
   },
   "new-grads": {
     id: "new-grads",
-    rule: "Occupations whose usual BLS entry education is a bachelor's degree, Index under 50, at least 3,000 projected openings a year; sorted by openings.",
-    filter: (o) => has(o) && o.bls!.education === "Bachelor's degree" && o.index < 50 && o.bls!.openings >= 3000,
-    sort: (a, b) => b.bls!.openings - a.bls!.openings,
+    rule: "Occupations whose usual BLS entry education is a bachelor's degree, Index under 60, at least 3,000 projected openings a year; least exposed first.",
+    filter: (o) => has(o) && o.bls!.education === "Bachelor's degree" && o.index < 60 && o.bls!.openings >= 3000,
+    sort: byIndex,
     limit: 40,
   },
   "exposed-growing": {
