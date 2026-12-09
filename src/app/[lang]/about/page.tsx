@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { CtaSlab, PageHero, Section } from "@/components/ui";
+import { CtaSlab, FaqList, PageHero, Section } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoMark } from "@/components/Logo";
 import { book, chapterCount } from "@/content/book";
-import { organizationLd, pageMetadata } from "@/lib/seo";
+import { faqLd, organizationLd, pageMetadata } from "@/lib/seo";
 import { getDict } from "@/i18n";
 import { isLang } from "@/i18n/config";
 import { gap, stop } from "@/i18n/format";
@@ -80,6 +80,13 @@ export default async function AboutPage(props: PageProps<"/[lang]/about">) {
             {stop(lang)}
           </p>
         </div>
+      </Section>
+      <Section className="!pt-10">
+        <h2 className="headline text-[1.6rem] text-ink sm:text-[2rem]">{a.faqTitle}</h2>
+        <div className="mt-5">
+          <FaqList faqs={a.faq} lang={lang} />
+        </div>
+        <JsonLd data={faqLd(a.faq)} />
       </Section>
       <Section>
         <CtaSlab lang={lang} t={t} bookTitle={book(lang).title} chapters={chapterCount(lang)} />

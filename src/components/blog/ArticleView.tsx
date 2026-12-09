@@ -291,7 +291,7 @@ export async function ArticleView({ post, preview = false }: { post: Post; previ
   const byline = (
     <>
       <span>
-        <Link href={localePath(lang, "/about")} className="text-ink-3 hover:text-ink">
+        <Link href={localePath(lang, "/about")} className="text-ink-3 underline underline-offset-4 hover:text-ink">
           Human Lantern
         </Link>
       </span>
@@ -644,7 +644,7 @@ async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }
                 <span>
                   {" "}
                   · By{" "}
-                  <Link href={localePath(lang, "/about")} className="text-ink-3 hover:text-ink">
+                  <Link href={localePath(lang, "/about")} className="text-ink-3 underline underline-offset-4 hover:text-ink">
                     Human Lantern
                   </Link>
                 </span>

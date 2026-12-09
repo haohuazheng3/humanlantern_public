@@ -406,6 +406,13 @@ export const de: Dict = {
     ],
     contactTitle: "Sprich mit uns",
     contactBody: "Fragen, Korrekturen, eine Quelle, die wir lesen sollten? Schreib an",
+    faqTitle: "Fragen zu Human Lantern",
+    faq: [
+      { q: "Was ist Human Lantern?", a: "Human Lantern ist ein unabhängiger Verlag für forschungsbasierte Karriereorientierung, kostenlose Tools und offene Daten für Studierende und Berufseinsteiger, die sich wegen KI Sorgen machen. Er zeigt, welche Teile eines Jobs KI erreichen kann und was als Nächstes zu tun ist." },
+      { q: "Woher stammen die Daten von Human Lantern?", a: "Ausschließlich aus öffentlicher Forschung und Statistik. Der Human Lantern AI Exposure Index 2026 verbindet drei öffentliche Maße der KI-Exposition für 756 US-Berufe mit den Beschäftigungsprognosen des BLS; Human Lantern Major Outlook 2026 nutzt Daten der Federal Reserve Bank of New York zu 73 Studienfächern. Beide gibt es kostenlos als CSV." },
+      { q: "Ist Human Lantern kostenlos?", a: "Die Ratgeber, Tools und Datensätze sind kostenlos. Das einzige kostenpflichtige Produkt ist das E-Book „Was KI dir nicht nehmen kann“: einmalig 7,99 $, kein Abo, mit der englischen, deutschen und japanischen Ausgabe und 7 Tagen volle Rückerstattung." },
+      { q: "Wer schreibt Human Lantern?", a: "Die Seiten erscheinen unter dem Namen Human Lantern. Es gibt keine erfundene Autorenfigur, keine gefälschten Erfahrungsberichte und keine ausgedachten Zahlen; jede Statistik nennt ihre Quelle, Korrekturen gehen an contact@humanlantern.com." },
+    ],
   },
   contact: {
     metaTitle: "Kontakt",

@@ -96,7 +96,7 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
                 <span>
                   {" "}
                   · By{" "}
-                  <Link href={localePath(lang, "/about")} className="text-ink-3 hover:text-ink">
+                  <Link href={localePath(lang, "/about")} className="text-ink-3 underline underline-offset-4 hover:text-ink">
                     Human Lantern
                   </Link>
                 </span>

@@ -27,6 +27,18 @@ export const AI_CRAWLERS = [
   "DuckAssistBot",
   "YouBot",
   "cohere-ai",
+  // Added 2026-12-09 after FlowGlance's robots audit listed them as covered only by "*".
+  "OAI-AdsBot",
+  "MistralAI-User",
+  "Meta-ExternalFetcher",
+  "Google-NotebookLM",
+  "Google-CloudVertexBot",
+  "Bytespider",
+  "AI2Bot",
+  "Diffbot",
+  "PanguBot",
+  "Timpibot",
+  "omgili",
 ] as const;
 
 export default function robots(): MetadataRoute.Robots {

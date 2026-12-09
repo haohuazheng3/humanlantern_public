@@ -383,6 +383,13 @@ export const en = {
     ],
     contactTitle: "Talk to us",
     contactBody: "Questions, corrections, a source we should read? Write to",
+    faqTitle: "Questions about Human Lantern",
+    faq: [
+      { q: "What is Human Lantern?", a: "Human Lantern is an independent publisher of research-based career guidance, free tools and open data for students and early-career workers worried about AI. It shows which parts of a job AI can reach and what to do next." },
+      { q: "Where does Human Lantern's data come from?", a: "From public research and statistics only. The Human Lantern AI Exposure Index 2026 combines three public AI-exposure measures for 756 U.S. occupations with BLS Employment Projections, and Human Lantern Major Outlook 2026 uses Federal Reserve Bank of New York data for 73 majors. Both are free to download as CSV." },
+      { q: "Is Human Lantern free?", a: "The guides, tools and datasets are free. The only paid product is the ebook What AI Can’t Take From You: $7.99 once, no subscription, with the English, German and Japanese editions included and a 7-day full refund." },
+      { q: "Who writes Human Lantern?", a: "Pages are published under the Human Lantern name. There is no invented author persona, no fake testimonials and no made-up numbers; every statistic names its source, and corrections go to contact@humanlantern.com." },
+    ],
   },
   contact: {
     metaTitle: "Contact",
