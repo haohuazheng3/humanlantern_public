@@ -15,7 +15,11 @@ const key = (process.env.INDEXNOW_KEY ?? served).trim();
 if (!key) throw new Error(`no IndexNow key: set INDEXNOW_KEY or serve ${keyLocation}`);
 if (served.trim() !== key) throw new Error(`${keyLocation} does not serve this key; search engines would reject the ping`);
 
-let urls = process.argv.slice(2);
+// --log <file> appends {at, status, urls} as one JSON line (the AEO quota table reads it).
+const args = process.argv.slice(2);
+const li = args.indexOf("--log");
+const logFile = li >= 0 ? args.splice(li, 2)[1] : null;
+let urls = args;
 if (!urls.length) {
   const xml = await fetch(`${SITE}/sitemap.xml`).then((r) => r.text());
   urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
@@ -31,6 +35,7 @@ const res = await fetch("https://api.indexnow.org/indexnow", {
 });
 // 200 = accepted, 202 = accepted while the key file is being verified; anything else is a failure.
 console.log(`IndexNow ${res.status} ${res.statusText}: ${urls.length} URL${urls.length === 1 ? "" : "s"} for ${host}`);
+if (logFile) (await import("node:fs")).appendFileSync(logFile, JSON.stringify({ at: new Date().toISOString(), status: res.status, urls }) + "\n");
 if (res.status !== 200 && res.status !== 202) {
   console.error((await res.text()).slice(0, 500));
   process.exit(1);
