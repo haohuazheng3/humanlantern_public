@@ -90,9 +90,21 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
               </section>
               <p className="mt-4 font-sans text-[0.84rem] leading-relaxed text-ink-4">
                 <span>
-                  Last updated: <time dateTime={pillar.updatedAt}>{formatDate(pillar.updatedAt, lang)}</time>
+                  {pillar.basis ? "Updated " : "Last updated: "}
+                  <time dateTime={pillar.updatedAt}>{formatDate(pillar.updatedAt, lang)}</time>
                 </span>
-                <span> · Method/Source: {pillar.method}</span>
+                {pillar.basis ? (
+                  <span>
+                    {" "}
+                    · {pillar.basis} (
+                    <a href="#how-we-made-this" className="underline underline-offset-4 hover:text-ink">
+                      how
+                    </a>
+                    )
+                  </span>
+                ) : (
+                  <span> · Method/Source: {pillar.method}</span>
+                )}
                 <span>
                   {" "}
                   · By{" "}
@@ -196,6 +208,14 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
                 {sec.block ? <PillarData block={sec.block} lang={lang} /> : null}
               </section>
             ))}
+            {pillar.basis ? (
+              <section aria-labelledby="how-we-made-this" className="mt-10">
+                <h2 id="how-we-made-this" className="eyebrow">
+                  How we put this page together
+                </h2>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-3">{pillar.method}</p>
+              </section>
+            ) : null}
             <h2 className="headline mt-12 text-[1.6rem] text-ink sm:text-[1.9rem]">Frequently asked questions</h2>
             <div className="mt-5">
               <FaqList faqs={pillar.faq} lang={lang} />
@@ -206,9 +226,11 @@ export function CategoryView({ cat, posts, page, lang }: { cat: Category; posts:
               <h2 id="cite-this-page" className="eyebrow">
                 Cite this page
               </h2>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2">
-                Human Lantern. ({pillar.updatedAt.slice(0, 4)}). <em>{pillar.question}</em> {absoluteUrl(base)}
-              </p>
+              {pillar.basis ? null : (
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2">
+                  Human Lantern. ({pillar.updatedAt.slice(0, 4)}). <em>{pillar.question}</em> {absoluteUrl(base)}
+                </p>
+              )}
               <p className="mt-2 select-all break-words rounded-lg bg-slab-2 px-3 py-2 font-mono text-[0.8rem] text-ink-3">
                 {`Human Lantern. (${pillar.updatedAt.slice(0, 4)}). ${pillar.question} ${absoluteUrl(base)}`}
               </p>
