@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { track } from "@/components/Consent";
+import { ToolDisclosure } from "@/components/tools/ToolDisclosure";
 import type {
   AuditTool,
   CalculatorTool,
@@ -30,7 +31,16 @@ const TONE: Record<Tone, { ring: string; label: string }> = {
   stop: { ring: "before:bg-[var(--bad)]", label: "text-bad" },
 };
 
-export function ToolRunner({ tool, chapters, price, base = "" }: { tool: Tool } & Shared) {
+const OPEN_LABEL: Record<Tool["kind"], string> = {
+  quiz: "Take the quiz",
+  decision: "Start the check",
+  calculator: "Open the calculator",
+  generator: "Show the list",
+  checker: "Start the check",
+  audit: "Start the audit",
+};
+
+export function ToolRunner({ tool, chapters, price, base = "", collapsed }: { tool: Tool; collapsed?: boolean } & Shared) {
   const shared = { chapters, price, base };
   return (
     <section aria-labelledby={`tool-${tool.id}`} className="slab relative overflow-hidden p-5 sm:p-7">
@@ -39,7 +49,8 @@ export function ToolRunner({ tool, chapters, price, base = "" }: { tool: Tool } 
         {tool.name}
       </h2>
       <p className="mt-2 text-[0.98rem] leading-relaxed text-ink-3">{tool.intro}</p>
-      <div className="mt-5">
+      <ToolDisclosure collapsed={collapsed} label={OPEN_LABEL[tool.kind]}>
+      <div className={collapsed ? "" : "mt-5"}>
         {tool.kind === "quiz" ? <QuizView tool={tool} {...shared} /> : null}
         {tool.kind === "decision" ? <DecisionView tool={tool} {...shared} /> : null}
         {tool.kind === "calculator" ? <CalculatorView tool={tool} {...shared} /> : null}
@@ -47,6 +58,7 @@ export function ToolRunner({ tool, chapters, price, base = "" }: { tool: Tool } 
         {tool.kind === "checker" ? <CheckerView tool={tool} {...shared} /> : null}
         {tool.kind === "audit" ? <AuditView tool={tool} {...shared} /> : null}
       </div>
+      </ToolDisclosure>
     </section>
   );
 }

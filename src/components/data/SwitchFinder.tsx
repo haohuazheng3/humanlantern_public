@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { track } from "@/components/Consent";
+import { ToolDisclosure } from "@/components/tools/ToolDisclosure";
 import { ChapterCard, type ChapterInfo } from "@/components/tools/ToolRunner";
 
 /*
@@ -46,6 +47,7 @@ export function SwitchFinder({
   moves,
   chapter,
   price,
+  collapsed,
 }: {
   id: string;
   source: string;
@@ -53,6 +55,7 @@ export function SwitchFinder({
   moves: SwitchMove[];
   chapter: ChapterInfo;
   price: string;
+  collapsed?: boolean;
 }) {
   const [edu, setEdu] = useState("9");
   const [lower, setLower] = useState(true);
@@ -79,6 +82,7 @@ export function SwitchFinder({
       <p className="mt-2 font-sans text-[0.95rem] leading-relaxed text-ink-3">
         Skill Match compares O*NET skill, knowledge and work-activity profiles (100 = identical). Your starting point: {source}, Human Lantern AI Exposure Index {sourceIndex}/100.
       </p>
+      <ToolDisclosure collapsed={collapsed} label="Find jobs that fit">
       <div className="mt-4 flex flex-wrap items-end gap-3 font-sans text-[0.9rem]">
         <label className="flex flex-col gap-1">
           <span className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-ink-4">Education</span>
@@ -147,6 +151,7 @@ export function SwitchFinder({
         </p>
       </div>
       <ChapterCard toolId="career-switch-finder" chapter={chapter} price={price} />
+      </ToolDisclosure>
     </section>
   );
 }

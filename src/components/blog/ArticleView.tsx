@@ -46,7 +46,7 @@ function formatDate(iso: string, lang: Lang) {
  * MDX components available to articles (see content/blog/en/ai-and-jobs/article-template.mdx).
  * They reuse the book's own blocks, so a guide reads like a page of the book.
  */
-function mdxComponents(lang: Lang, tool: Tool | null, links: Map<string, string> = new Map()): Record<string, ComponentType<Record<string, unknown>>> {
+function mdxComponents(lang: Lang, tool: Tool | null, links: Map<string, string> = new Map(), plain = false): Record<string, ComponentType<Record<string, unknown>>> {
   const t = getDict(lang);
   const block = (b: Block) => <BlockView b={b} lang={lang} sourceLabel={t.sample.sources} />;
   const textOf = (children: ReactNode) => (typeof children === "string" ? children : "");
@@ -186,7 +186,7 @@ function mdxComponents(lang: Lang, tool: Tool | null, links: Map<string, string>
   );
   /* Human Lantern dataset blocks (src/components/data/HlBlocks.tsx); occupation and major names link to their live pages. */
   const data = {
-    HlScore,
+    HlScore: (p: { soc: string }) => <HlScore {...p} plain={plain} />,
     HlTasks,
     HlOutlook,
     HlTiers,
@@ -491,6 +491,7 @@ function DataTool({ post, links }: { post: Post; links: Map<string, string> }) {
         price={BOOK.priceLabel}
         nextHref={next ? postUrl(next) : undefined}
         nextLabel={next ? (next.question ?? next.title) : undefined}
+        collapsed={Boolean(post.basis)}
       />
     );
   }
@@ -510,7 +511,7 @@ function DataTool({ post, links }: { post: Post; links: Map<string, string> }) {
       edu: m.edu,
       href: links.get(m.soc),
     }));
-    return <SwitchFinder id={id} source={shortTitle(o)} sourceIndex={o.index} moves={moves} chapter={ch} price={BOOK.priceLabel} />;
+    return <SwitchFinder id={id} source={shortTitle(o)} sourceIndex={o.index} moves={moves} chapter={ch} price={BOOK.priceLabel} collapsed={Boolean(post.basis)} />;
   }
   if (d.kind === "explorer" && d.preset) return <ExplorerTable preset={d.preset} links={links} />;
   if (d.kind === "majors") return <MajorTable links={links} />;
@@ -535,7 +536,7 @@ async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }
   const abs = absoluteUrl(url);
   const tool = toolById(post.tool);
   const links = dataLinks(lang);
-  const body = await renderMdx(post.body, { format: post.format, components: mdxComponents(lang, tool, links), autolink: autolinkTerms(lang), self: url });
+  const body = await renderMdx(post.body, { format: post.format, components: mdxComponents(lang, tool, links, Boolean(post.basis)), autolink: autolinkTerms(lang), self: url });
   const related = relatedPosts(post, 3);
   const question = post.question ?? post.title;
   const prev = postByRef(lang, post.prev);
@@ -671,7 +672,7 @@ async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }
 
             {tool ? (
               <div className="mt-7">
-                <ToolRunner tool={tool} chapters={chapterMap} price={BOOK.priceLabel} base={lang === "en" ? "" : `/${lang}`} />
+                <ToolRunner tool={tool} chapters={chapterMap} price={BOOK.priceLabel} base={lang === "en" ? "" : `/${lang}`} collapsed={Boolean(post.basis)} />
               </div>
             ) : dataTool ? (
               <div className="mt-7">{dataTool}</div>

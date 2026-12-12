@@ -72,15 +72,18 @@ function OccName({ o, links }: { o: Occupation; links?: Map<string, string> }) {
 }
 
 /** The Index score of one occupation, broken down by its three sources. */
-export function HlScore({ soc }: { soc: string }) {
+/** `plain` (natural-layout pages): the same numbers in reader words, without percentile and gap jargon. */
+export function HlScore({ soc, plain }: { soc: string; plain?: boolean }) {
   const o = occ(soc);
   if (!o) return null;
+  // Share of the 756 occupations with a strictly lower Index score, rounded down (same rule as the page prose).
+  const above = Math.floor((occupations().filter((x) => x.index < o.index).length / OCCUPATION_COUNT) * 100);
   return (
     <Block
       title={`${INDEX_NAME}: ${shortTitle(o)}`}
       method={
         <>
-          {INDEX_METHOD} Human Lantern Theory–Usage Gap = theory percentile minus the mean of the two usage percentiles.
+          {INDEX_METHOD}{plain ? null : " Human Lantern Theory–Usage Gap = theory percentile minus the mean of the two usage percentiles."}
         </>
       }
     >
@@ -88,7 +91,7 @@ export function HlScore({ soc }: { soc: string }) {
         <thead>
           <tr>
             <th>Measure</th>
-            <th className="num">Percentile of 756</th>
+            <th className="num">{plain ? "Score (0–100)" : "Percentile of 756"}</th>
             <th>What it measures</th>
           </tr>
         </thead>
@@ -116,7 +119,15 @@ export function HlScore({ soc }: { soc: string }) {
               <strong>{o.index}</strong>
             </td>
             <td>
-              <Tier t={o.tier} /> · rank {o.rank} of {OCCUPATION_COUNT} · Theory–Usage Gap {o.gap > 0 ? `+${o.gap}` : o.gap} ({o.gapLabel})
+              {plain ? (
+                <>
+                  <Tier t={o.tier} /> · more exposed than {above}% of the {OCCUPATION_COUNT} occupations · {o.gapLabel}
+                </>
+              ) : (
+                <>
+                  <Tier t={o.tier} /> · rank {o.rank} of {OCCUPATION_COUNT} · Theory–Usage Gap {o.gap > 0 ? `+${o.gap}` : o.gap} ({o.gapLabel})
+                </>
+              )}
             </td>
           </tr>
         </tbody>

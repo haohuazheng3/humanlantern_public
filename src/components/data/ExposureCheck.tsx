@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { track } from "@/components/Consent";
+import { ToolDisclosure } from "@/components/tools/ToolDisclosure";
 import { ChapterCard, type ChapterInfo } from "@/components/tools/ToolRunner";
 
 /*
@@ -29,6 +30,7 @@ export function ExposureCheck({
   price,
   nextHref,
   nextLabel,
+  collapsed,
 }: {
   id: string;
   occupation: string;
@@ -40,6 +42,7 @@ export function ExposureCheck({
   price: string;
   nextHref?: string;
   nextLabel?: string;
+  collapsed?: boolean;
 }) {
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const [done, setDone] = useState(false);
@@ -84,6 +87,7 @@ export function ExposureCheck({
       <p className="mt-2 font-sans text-[0.95rem] leading-relaxed text-ink-3">
         Tick the tasks that are a real part of your job. Each task is from the U.S. O*NET task list for {occupation.toLowerCase()}; the label shows whether Anthropic’s data found it in real Claude work conversations (2026).
       </p>
+      <ToolDisclosure collapsed={collapsed} label="Check your own tasks">
       <ul className="mt-4 divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)] font-sans">
         {tasks.map((x, i) => {
           const on = picked.has(i);
@@ -134,6 +138,7 @@ export function ExposureCheck({
           <ChapterCard toolId="job-exposure-check" chapter={chapters[result.band]} price={price} result={result.band} />
         </div>
       ) : null}
+      </ToolDisclosure>
     </section>
   );
 }
