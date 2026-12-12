@@ -76,6 +76,12 @@ export interface Post {
   takeaways: string[];
   /** One line: what the page's numbers rest on (shown under the capsule). */
   method: string | null;
+  /**
+   * Natural layout (2026-12-10 rule): one short line under the capsule saying what the page rests on
+   * ("Prices from official pages, checked Dec 12, 2026"). When set, the full `method` moves to a visible
+   * "How we put this page together" section after the article and the Cite block shows one line.
+   */
+  basis: string | null;
   /** Previous / next question in the same cluster: "<category>/<slug>". */
   prev: string | null;
   next: string | null;
@@ -156,6 +162,7 @@ function load(): Post[] {
           answer: typeof data.answer === "string" ? data.answer.trim() : null,
           takeaways: Array.isArray(data.takeaways) ? data.takeaways.map(String) : [],
           method: typeof data.method === "string" ? data.method : null,
+          basis: typeof data.basis === "string" ? data.basis : null,
           prev: typeof data.prev === "string" ? data.prev : null,
           next: typeof data.next === "string" ? data.next : null,
           data: data.data && typeof data.data === "object" && typeof data.data.kind === "string" ? (data.data as PostData) : null,

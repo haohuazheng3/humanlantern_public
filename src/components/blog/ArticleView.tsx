@@ -638,9 +638,27 @@ async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }
               ) : null}
               <p className="mt-4 font-sans text-[0.84rem] leading-relaxed text-ink-4">
                 <span>
-                  Last updated: <time dateTime={post.updatedAt}>{formatDate(post.updatedAt, lang)}</time>
+                  {post.basis ? "Updated " : "Last updated: "}
+                  <time dateTime={post.updatedAt}>{formatDate(post.updatedAt, lang)}</time>
                 </span>
-                {post.method ? <span> · Method/Source: {post.method}</span> : null}
+                {post.basis ? (
+                  <span>
+                    {" "}
+                    · {post.basis}
+                    {post.method ? (
+                      <>
+                        {" "}
+                        (
+                        <a href="#how-we-made-this" className="underline underline-offset-4 hover:text-ink">
+                          how
+                        </a>
+                        )
+                      </>
+                    ) : null}
+                  </span>
+                ) : post.method ? (
+                  <span> · Method/Source: {post.method}</span>
+                ) : null}
                 <span>
                   {" "}
                   · By{" "}
@@ -697,6 +715,15 @@ async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }
               <div className="prose-book">{body}</div>
             </div>
 
+            {post.basis && post.method ? (
+              <section aria-labelledby="how-we-made-this" className="mt-8 max-w-3xl px-1">
+                <h2 id="how-we-made-this" className="eyebrow">
+                  How we put this page together
+                </h2>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-3">{post.method}</p>
+              </section>
+            ) : null}
+
             {post.faq.length ? (
               <section className="mt-10" aria-labelledby="faq">
                 <h2 id="faq" className="headline mb-5 text-[1.7rem] text-ink">
@@ -729,10 +756,12 @@ async function AnswerArticle({ post, preview }: { post: Post; preview: boolean }
               <h2 id="cite-this-page" className="eyebrow">
                 Cite this page
               </h2>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2">
-                Human Lantern. ({ytd(post.updatedAt)}). <em>{question}</em>
-                {/[?!.]$/.test(question) ? "" : "."} {abs}
-              </p>
+              {post.basis ? null : (
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2">
+                  Human Lantern. ({ytd(post.updatedAt)}). <em>{question}</em>
+                  {/[?!.]$/.test(question) ? "" : "."} {abs}
+                </p>
+              )}
               <p className="mt-2 select-all break-words rounded-lg bg-slab-2 px-3 py-2 font-mono text-[0.8rem] text-ink-3">
                 {`Human Lantern. (${ytd(post.updatedAt)}). ${question}${/[?!.]$/.test(question) ? "" : "."} ${abs}`}
               </p>
